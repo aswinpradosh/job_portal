@@ -1,0 +1,22 @@
+{% extends 'jobs/base.html' %}
+{% block content %}
+<h1 class="text-3xl font-semibold mb-6">Applicants for "{{ job.title }}"</h1>
+
+{% if applications %}
+  <ul class="divide-y divide-gray-300">
+  {% for app in applications %}
+    <li class="py-4 flex justify-between items-center">
+      <div>
+        <strong>{{ app.seeker.user.username }}</strong>
+        <small class="text-gray-500 ml-2">Applied on {{ app.applied_at|date:"M d, Y" }}</small>
+      </div>
+      <a href="{% url 'applicant_profile' app.seeker.id %}" class="text-indigo-600 hover:underline">
+        View Profile
+      </a>
+    </li>
+  {% endfor %}
+  </ul>
+{% else %}
+  <p>No applicants for this job yet.</p>
+{% endif %}
+{% endblock %}

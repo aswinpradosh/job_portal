@@ -1,0 +1,9 @@
+{% extends 'jobs/base.html' %}
+
+{% block content %}
+<h2>Register as:</h2>
+<ul>
+    <li><a href="{% url 'register_job_seeker' %}">Job Seeker</a></li>
+    <li><a href="{% url 'register_job_poster' %}">Job Poster</a></li>
+</ul>
+{% endblock %}

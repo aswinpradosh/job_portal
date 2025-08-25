@@ -1,0 +1,33 @@
+{% extends 'jobs/base.html' %}
+
+{% block content %}
+  <h2 class="text-3xl font-bold mb-4">{{ job.title }}</h2>
+  <p class="mb-2"><strong>Description:</strong> {{ job.description }}</p>
+  <p class="mb-2"><strong>Posted by:</strong> {{ job.posted_by.company_name }}</p>
+  <p class="mb-6 text-gray-500"><strong>Posted at:</strong> {{ job.posted_at|date:"F j, Y H:i" }}</p>
+
+  {% if user.is_authenticated and user.jobseeker %}
+    {% if has_applied %}
+      <p class="text-green-700 font-semibold">You have already applied to this job.</p>
+    {% else %}
+      <a href="{% url 'apply_to_job' job.id %}" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded">
+        Apply for this Job
+      </a>
+    {% endif %}
+  {% elif user.is_authenticated and user.jobposter and user.jobposter == job.posted_by %}
+    <h3 class="text-xl font-semibold mb-4">Applicants</h3>
+    {% if applications %}
+      <ul class="list-disc pl-6 space-y-2">
+        {% for app in applications %}
+          <li>
+            <strong>{{ app.seeker.user.username }}</strong> - Applied on {{ app.applied_at|date:"F j, Y H:i" }}
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>No applications yet.</p>
+    {% endif %}
+  {% else %}
+    <p class="italic text-gray-600">Login as a JobSeeker to apply or as JobPoster to see applicants.</p>
+  {% endif %}
+{% endblock %}

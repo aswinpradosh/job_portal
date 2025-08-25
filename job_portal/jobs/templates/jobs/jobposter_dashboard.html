@@ -1,0 +1,33 @@
+{% extends 'jobs/base.html' %}
+{% block content %}
+<h1 class="text-3xl font-semibold mb-6">Job Poster Dashboard</h1>
+
+<div class="bg-white p-6 rounded shadow mb-8">
+  <h2 class="text-xl font-medium mb-4">Post a New Job</h2>
+  <form method="post" class="space-y-4">
+    {% csrf_token %}
+    {{ job_form.as_p }}
+    <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded">
+      Post Job
+    </button>
+  </form>
+</div>
+
+<h2 class="text-xl font-medium mb-4">My Posted Jobs</h2>
+{% if jobs %}
+  <ul class="divide-y divide-gray-300">
+    {% for job in jobs %}
+      <li class="py-4 flex justify-between items-center">
+        <span>
+          <strong>{{ job.title }}</strong> - posted on {{ job.posted_at|date:"M d, Y" }}
+        </span>
+        <a href="{% url 'job_applicants' job.id %}" class="text-indigo-600 hover:underline">
+          View Applicants
+        </a>
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p>You have not posted any jobs yet.</p>
+{% endif %}
+{% endblock %}

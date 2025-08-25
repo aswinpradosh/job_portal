@@ -1,0 +1,11 @@
+{% extends 'jobs/base.html' %}
+{% block content %}
+<div class="flex items-center justify-center min-h-[300px]">
+    <div class="text-center">
+        <h1 class="text-4xl font-bold mb-6 text-indigo-600">Welcome to Job Portal</h1>
+        <p class="text-lg text-gray-600 mb-4">Find your dream job or post one right now!</p>
+        <a href="{% url 'jobseeker_login' %}" class="bg-indigo-600 text-white px-6 py-2 rounded shadow hover:bg-indigo-700 mr-3">JobSeeker Login</a>
+        <a href="{% url 'jobposter_login' %}" class="bg-green-600 text-white px-6 py-2 rounded shadow hover:bg-green-700">JobPoster Login</a>
+    </div>
+</div>
+{% endblock %}

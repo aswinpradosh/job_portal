@@ -1,0 +1,70 @@
+{% extends 'jobs/base.html' %}
+
+{% block content %}
+<!-- Profile Card (Google-style) -->
+<div class="max-w-4xl mx-auto bg-white rounded-lg shadow-md flex items-center space-x-6 p-6 mb-8">
+  {% if seeker.photo %}
+    <img src="{{ seeker.photo.url }}" alt="Profile Photo" class="w-24 h-24 rounded-full object-cover border-2 border-indigo-600" />
+  {% else %}
+    <div class="w-24 h-24 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-600 font-bold text-4xl">
+      {{ seeker.user.username|slice:":1"|upper }}
+    </div>
+  {% endif %}
+
+  <div>
+    <h2 class="text-2xl font-semibold">{{ seeker.user.get_full_name|default:seeker.user.username }}</h2>
+    <p class="text-gray-600">{{ seeker.user.email }}</p>
+    {% if seeker.bio %}
+      <p class="mt-2 text-gray-700 max-w-xl">{{ seeker.bio }}</p>
+    {% endif %}
+    {% if seeker.resume %}
+      <a href="{{ seeker.resume.url }}" class="mt-2 inline-block text-indigo-600 hover:underline">Download Resume</a>
+    {% endif %}
+  </div>
+</div>
+
+<!-- Profile and Achievements Grid -->
+<div class="grid md:grid-cols-2 gap-8">
+  <div>
+    <form method="post" enctype="multipart/form-data" class="bg-white p-6 rounded shadow">
+      <h2 class="text-xl mb-4 font-medium">Update Profile</h2>
+      {% csrf_token %}
+      {{ profile_form.as_p }}
+      <button type="submit" name="update_profile" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded mt-4">
+        Update Profile
+      </button>
+    </form>
+  </div>
+
+  <div>
+    <form method="post" enctype="multipart/form-data" class="bg-white p-6 rounded shadow mb-6">
+      <h2 class="text-xl mb-4 font-medium">Add Achievement</h2>
+      {% csrf_token %}
+      {{ ach_form.as_p }}
+      <button type="submit" name="add_achievement" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded mt-4">
+        Add Achievement
+      </button>
+    </form>
+
+    <h2 class="text-xl font-medium mb-4">My Achievements</h2>
+    {% if achievements %}
+      <ul class="space-y-4">
+        {% for ach in achievements %}
+          <li class="bg-white p-4 rounded shadow flex space-x-4">
+            {% if ach.photo %}
+              <img src="{{ ach.photo.url }}" alt="{{ ach.title }}" class="w-24 h-24 object-cover rounded" />
+            {% endif %}
+            <div>
+              <h3 class="font-semibold text-lg">{{ ach.title }}</h3>
+              <p class="text-gray-700">{{ ach.description }}</p>
+              <small class="text-gray-500">{{ ach.posted_at|date:"F j, Y" }}</small>
+            </div>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>No achievements posted yet.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

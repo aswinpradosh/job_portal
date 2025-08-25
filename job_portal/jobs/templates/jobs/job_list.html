@@ -1,0 +1,37 @@
+{% extends 'jobs/base.html' %}
+
+{% block content %}
+<h2>Available Jobs</h2>
+
+<!-- Search form -->
+<form method="GET" action="{% url 'job_list' %}" style="margin-bottom: 20px;">
+  <input
+    type="text"
+    name="q"
+    placeholder="Search jobs by title, company, or description"
+    value="{{ query|default:'' }}"
+    style="width: 60%; padding: 8px; font-size: 1rem; border-radius: 4px; border: 1px solid #ccc;"
+  />
+  <button type="submit" class="btn" style="padding: 8px 16px; margin-left: 5px;">Search</button>
+</form>
+
+<!-- Display number of results -->
+{% if jobs %}
+  <p>{{ jobs.count }} job{{ jobs.count|pluralize }} found.</p>
+
+  <ul>
+    {% for job in jobs %}
+      <li>
+        <a href="{% url 'job_detail' job.id %}">{{ job.title }}</a>
+        <small>(Posted by {{ job.posted_by.company_name }})</small>
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p>No jobs posted yet.</p>
+{% endif %}
+
+{% if user.is_authenticated and user.jobposter %}
+  <a href="{% url 'post_job' %}">Post a New Job</a>
+{% endif %}
+{% endblock %}

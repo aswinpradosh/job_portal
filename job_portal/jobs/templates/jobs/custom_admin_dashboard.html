@@ -1,0 +1,40 @@
+{% extends 'jobs/base.html' %}
+{% block content %}
+<h1>Admin Dashboard</h1>
+
+<h2>Job Posters</h2>
+<ul>
+    {% for poster in job_posters %}
+    <li>
+        {{ poster.user.email }} - {{ poster.company_name }}
+        <a href="{% url 'edit_job_poster' poster.id %}">Edit</a>
+    </li>
+    {% empty %}
+    <li>No job posters found.</li>
+    {% endfor %}
+</ul>
+
+<h2>Job Seekers</h2>
+<ul>
+    {% for seeker in job_seekers %}
+    <li>
+        {{ seeker.user.email }} - {{ seeker.user.get_full_name }}
+        <a href="{% url 'edit_job_seeker' seeker.id %}">Edit</a>
+    </li>
+    {% empty %}
+    <li>No job seekers found.</li>
+    {% endfor %}
+</ul>
+
+<h2>Jobs</h2>
+<ul>
+    {% for job in jobs %}
+    <li>
+        {{ job.title }} - Posted by {{ job.posted_by.company_name }}
+        <a href="{% url 'edit_job' job.id %}">Edit</a>
+    </li>
+    {% empty %}
+    <li>No jobs posted.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

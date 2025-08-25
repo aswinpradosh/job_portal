@@ -1,0 +1,10 @@
+{% extends 'jobs/base.html' %}
+{% block content %}
+  <h1>Edit Job Poster: {{ form.instance.user.email }}</h1>
+  <form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn">Save</button>
+    <a href="{% url 'custom_admin_dashboard' %}" class="btn" style="margin-left:10px; background-color:#888;">Cancel</a>
+  </form>
+{% endblock %}
